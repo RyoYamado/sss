@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа - Суши Бар</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1 class="logo">🍣 Суши Бар</h1>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="order.html" class="active">Заказ</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Главное содержимое -->
+    <main class="main-content">
+        <section class="order-section">
+            <div class="container">
+                <h1>Оформление заказа</h1>
+                
+                <div class="order-container">
+                    <!-- Корзина товаров -->
+                    <div class="cart-section">
+                        <h2>Ваша корзина</h2>
+                        <div class="cart-items" id="cartItems">
+                            <p class="empty-cart">Корзина пуста</p>
+                        </div>
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Сумма товаров:</span>
+                                <span id="subtotal">0 ₽</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Доставка:</span>
+                                <span id="delivery">200 ₽</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Итого:</span>
+                                <span id="total">0 ₽</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-warning" id="clearCart">Очистить корзину</button>
+                    </div>
+
+                    <!-- Форма заказа -->
+                    <div class="checkout-form">
+                        <h2>Данные доставки</h2>
+                        <form id="orderForm">
+                            <div class="form-group">
+                                <label for="fullname">Полное имя *</label>
+                                <input type="text" id="fullname" name="fullname" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Адрес доставки *</label>
+                                <input type="text" id="address" name="address" placeholder="Улица, дом, квартира" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">Город *</label>
+                                    <input type="text" id="city" name="city" value="Москва" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="postal">Индекс</label>
+                                    <input type="text" id="postal" name="postal">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="comments">Комментарии к заказу</label>
+                                <textarea id="comments" name="comments" rows="3" placeholder="Особые пожелания..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentMethod">Способ оплаты *</label>
+                                <select id="paymentMethod" name="paymentMethod" required>
+                                    <option value="">Выберите способ</option>
+                                    <option value="card">Карта при получении</option>
+                                    <option value="cash">Наличные при получении</option>
+                                    <option value="online">Оплата онлайн</option>
+                                </select>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="agreement" name="agreement" required>
+                                <label for="agreement">Я согласен с условиями доставки и обработкой данных</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large" id="submitOrder">Оформить заказ</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Информация о доставке -->
+                <div class="delivery-info">
+                    <h3>ℹ️ Информация о доставке</h3>
+                    <p>Доставка осуществляется с 11:00 до 23:00</p>
+                    <p>Стоимость доставки: 200₽ (в пределах 5км от центра города)</p>
+                    <p>Время доставки: 40-60 минут</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно подтверждения -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✅ Заказ принят!</h2>
+            </div>
+            <div class="modal-body">
+                <p>Спасибо за ваш заказ!</p>
+                <p>Номер заказа: <strong id="orderNumber">#12345</strong></p>
+                <p>Время доставки: <strong>40-60 минут</strong></p>
+                <p>Я закрою это окно через 5 секунд...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Суши Бар. Все права защищены.</p>
+            <p>Тел: +7 (999) 123-45-67 | Email: info@sushibar.ru</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+    
+    <!-- Auth модуль -->
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Меню Суши Бара: роллы, суши, сеты, напитки. Филадельфия от 380₽, Калифорния от 350₽, премиум сет 1500₽. Заказывайте онлайн!">
+    <meta name="keywords" content="меню суши, роллы цены, сет суши, Филадельфия, Калифорния, Токио, Дракон">
+    <meta property="og:title" content="Меню Суши Бара - Цены и описание блюд">
+    <meta property="og:description" content="Полное меню Суши Бара с ценами и описаниями. Выберите свои любимые роллы!">
+    <meta property="og:url" content="https://sushibar.ru/menu.html">
+    <title>Меню - Суши Бар</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1 class="logo">🍣 Суши Бар</h1>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html" class="active">Меню</a></li>
+                <li><a href="order.html">Заказ</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Главное содержимое -->
+    <main class="main-content">
+        <section class="menu-section">
+            <div class="container">
+                <h1>Наше меню</h1>
+                
+                <!-- Фильтры -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Всё</button>
+                    <button class="filter-btn" data-filter="rolls">Роллы</button>
+                    <button class="filter-btn" data-filter="sushi">Суши</button>
+                    <button class="filter-btn" data-filter="sets">Сеты</button>
+                    <button class="filter-btn" data-filter="drinks">Напитки</button>
+                </div>
+
+                <!-- Сетка меню -->
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Роллы -->
+                    <div class="menu-item" data-category="rolls">
+                        <img src="https://via.placeholder.com/200x150?text=Филадельфия" alt="Филадельфия">
+                        <h3>Филадельфия</h3>
+                        <p class="ingredients">Лосось, сливочный сыр, огурец</p>
+                        <p class="price">380 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Филадельфия" data-price="380">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="rolls">
+                        <img src="https://via.placeholder.com/200x150?text=Калифорния" alt="Калифорния">
+                        <h3>Калифорния</h3>
+                        <p class="ingredients">Крабовое мясо, авокадо, кунжут</p>
+                        <p class="price">350 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Калифорния" data-price="350">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="rolls">
+                        <img src="https://via.placeholder.com/200x150?text=Токио" alt="Токио">
+                        <h3>Токио</h3>
+                        <p class="ingredients">Креветка, авокадо, майонез</p>
+                        <p class="price">420 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Токио" data-price="420">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="rolls">
+                        <img src="https://via.placeholder.com/200x150?text=Спайси" alt="Спайси">
+                        <h3>Спайси</h3>
+                        <p class="ingredients">Острая копчёная рыба, имбирь</p>
+                        <p class="price">360 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Спайси" data-price="360">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="rolls">
+                        <img src="https://via.placeholder.com/200x150?text=Дракон" alt="Дракон">
+                        <h3>Дракон</h3>
+                        <p class="ingredients">Угорь, авокадо, кунжут чёрный</p>
+                        <p class="price">450 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Дракон" data-price="450">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="rolls">
+                        <img src="https://via.placeholder.com/200x150?text=Шаг+дальше" alt="Шаг дальше">
+                        <h3>Шаг дальше</h3>
+                        <p class="ingredients">Лосось, тунец, авокадо</p>
+                        <p class="price">480 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Шаг дальше" data-price="480">Добавить в корзину</button>
+                    </div>
+
+                    <!-- Суши -->
+                    <div class="menu-item" data-category="sushi">
+                        <img src="https://via.placeholder.com/200x150?text=Суши+с+лососем" alt="Суши с лососем">
+                        <h3>Суши с лососем</h3>
+                        <p class="ingredients">Лосось, рис, нори (8 шт)</p>
+                        <p class="price">280 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Суши с лососем" data-price="280">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="sushi">
+                        <img src="https://via.placeholder.com/200x150?text=Суши+с+тунцом" alt="Суши с тунцом">
+                        <h3>Суши с тунцом</h3>
+                        <p class="ingredients">Тунец, рис, нори (8 шт)</p>
+                        <p class="price">300 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Суши с тунцом" data-price="300">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="sushi">
+                        <img src="https://via.placeholder.com/200x150?text=Суши+с+крабом" alt="Суши с крабом">
+                        <h3>Суши с крабом</h3>
+                        <p class="ingredients">Крабовое мясо, рис, нори (8 шт)</p>
+                        <p class="price">320 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Суши с крабом" data-price="320">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="sushi">
+                        <img src="https://via.placeholder.com/200x150?text=Суши+с+креветкой" alt="Суши с креветкой">
+                        <h3>Суши с креветкой</h3>
+                        <p class="ingredients">Креветка, рис, нори (8 шт)</p>
+                        <p class="price">340 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Суши с креветкой" data-price="340">Добавить в корзину</button>
+                    </div>
+
+                    <!-- Сеты -->
+                    <div class="menu-item" data-category="sets">
+                        <img src="https://via.placeholder.com/200x150?text=Премиум+сет" alt="Премиум сет">
+                        <h3>Премиум сет</h3>
+                        <p class="ingredients">5 роллов на выбор</p>
+                        <p class="price">1500 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Премиум сет" data-price="1500">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="sets">
+                        <img src="https://via.placeholder.com/200x150?text=Классический+сет" alt="Классический сет">
+                        <h3>Классический сет</h3>
+                        <p class="ingredients">3 роллов + суши + напиток</p>
+                        <p class="price">1200 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Классический сет" data-price="1200">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="sets">
+                        <img src="https://via.placeholder.com/200x150?text=Пара+сет" alt="Пара сет">
+                        <h3>Пара сет</h3>
+                        <p class="ingredients">На двоих: 6 роллов + напитки</p>
+                        <p class="price">2400 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Пара сет" data-price="2400">Добавить в корзину</button>
+                    </div>
+
+                    <!-- Напитки -->
+                    <div class="menu-item" data-category="drinks">
+                        <img src="https://via.placeholder.com/200x150?text=Лимонад" alt="Лимонад">
+                        <h3>Домашний лимонад</h3>
+                        <p class="ingredients">0,5л</p>
+                        <p class="price">120 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Домашний лимонад" data-price="120">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="drinks">
+                        <img src="https://via.placeholder.com/200x150?text=Имбирный+чай" alt="Имбирный чай">
+                        <h3>Имбирный чай</h3>
+                        <p class="ingredients">Горячий, 0,3л</p>
+                        <p class="price">90 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Имбирный чай" data-price="90">Добавить в корзину</button>
+                    </div>
+
+                    <div class="menu-item" data-category="drinks">
+                        <img src="https://via.placeholder.com/200x150?text=Японский+лимонад" alt="Японский лимонад">
+                        <h3>Японский лимонад</h3>
+                        <p class="ingredients">0,5л</p>
+                        <p class="price">150 ₽</p>
+                        <button class="btn btn-small btn-add" data-name="Японский лимонад" data-price="150">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Суши Бар. Все права защищены.</p>
+            <p>Тел: +7 (999) 123-45-67 | Email: info@sushibar.ru</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+    
+    <!-- Auth модуль -->
+    <script src="js/auth.js"></script>
+</body>
+</html>

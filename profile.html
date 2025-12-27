@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Суши Бар</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .profile-info h2 {
+            margin: 0 0 0.5rem;
+            color: #2c3e50;
+        }
+
+        .profile-info p {
+            margin: 0.3rem 0;
+            color: #7f8c8d;
+        }
+
+        .profile-section {
+            margin-bottom: 2rem;
+        }
+
+        .profile-section h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 0.5rem;
+        }
+
+        .profile-field {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .profile-field label {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .profile-field value {
+            color: #555;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-actions .btn {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .orders-list {
+            list-style: none;
+        }
+
+        .order-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .order-item h4 {
+            margin: 0 0 0.5rem;
+            color: #2c3e50;
+        }
+
+        .order-item p {
+            margin: 0.3rem 0;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .order-total {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 1.1rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #7f8c8d;
+        }
+
+        .empty-state p {
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .profile-field {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .profile-actions {
+                flex-direction: column;
+            }
+
+            .profile-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1 class="logo">🍣 Суши Бар</h1>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="order.html">Заказ</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Главное содержимое -->
+    <main class="main-content">
+        <div class="profile-container">
+            <!-- Профиль пользователя -->
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="userAvatar">👤</div>
+                    <div class="profile-info">
+                        <h2 id="userName">Загрузка...</h2>
+                        <p id="userEmail">-</p>
+                        <p id="userStatus" style="color: #27ae60;">Статус: Активный</p>
+                    </div>
+                </div>
+
+                <!-- Информация пользователя -->
+                <div class="profile-section">
+                    <h3>Информация аккаунта</h3>
+                    <div class="profile-field">
+                        <label>Email:</label>
+                        <span id="displayEmail">-</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Дата регистрации:</label>
+                        <span id="registrationDate">-</span>
+                    </div>
+                    <div class="profile-field">
+                        <label>ID пользователя:</label>
+                        <span id="userId" style="word-break: break-all; font-family: monospace; font-size: 0.9rem;">-</span>
+                    </div>
+                </div>
+
+                <!-- Действия -->
+                <div class="profile-section">
+                    <h3>Действия</h3>
+                    <div class="profile-actions">
+                        <button class="btn btn-secondary" onclick="editProfile()">Редактировать профиль</button>
+                        <button class="btn btn-warning" onclick="changePassword()">Изменить пароль</button>
+                        <button class="btn btn-primary" onclick="logout(event)">Выход</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- История заказов -->
+            <div class="profile-card">
+                <h2>История заказов</h2>
+                <ul class="orders-list" id="ordersList">
+                    <div class="empty-state">
+                        <p>📭 У вас пока нет заказов</p>
+                        <a href="menu.html" class="btn btn-primary">Сделать заказ</a>
+                    </div>
+                </ul>
+            </div>
+
+            <!-- Предпочтения -->
+            <div class="profile-card">
+                <h3>Предпочтения</h3>
+                <div class="form-group">
+                    <label for="notifications">
+                        <input type="checkbox" id="notifications" checked>
+                        Получать уведомления о новых акциях
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="newsletter">
+                        <input type="checkbox" id="newsletter" checked>
+                        Подписаться на новостную рассылку
+                    </label>
+                </div>
+                <button class="btn btn-primary" onclick="savePreferences()">Сохранить предпочтения</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Суши Бар. Все права защищены.</p>
+            <p>Тел: +7 (999) 123-45-67 | Email: info@sushibar.ru</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+    
+    <!-- Auth модуль -->
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Загрузка профиля пользователя
+        function loadUserProfile() {
+            const user = getCurrentUser();
+            
+            if (!user) {
+                // Если пользователь не авторизован, перенаправляем на логин
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Получение инициалов для аватара
+            const email = user.email;
+            const initials = email.substring(0, 2).toUpperCase();
+            document.getElementById('userAvatar').textContent = initials;
+
+            // Загрузка данных
+            document.getElementById('userName').textContent = email.split('@')[0];
+            document.getElementById('userEmail').textContent = email;
+            document.getElementById('displayEmail').textContent = email;
+            document.getElementById('userId').textContent = user.uid;
+
+            // Дата регистрации
+            if (user.metadata) {
+                const createdDate = new Date(user.metadata.creationTime);
+                document.getElementById('registrationDate').textContent = createdDate.toLocaleDateString('ru-RU');
+            }
+
+            // Загрузка истории заказов
+            loadOrdersHistory();
+        }
+
+        // Загрузка истории заказов
+        function loadOrdersHistory() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const ordersList = document.getElementById('ordersList');
+
+            if (orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="empty-state">
+                        <p>📭 У вас пока нет заказов</p>
+                        <a href="menu.html" class="btn btn-primary">Сделать заказ</a>
+                    </div>
+                `;
+                return;
+            }
+
+            ordersList.innerHTML = '';
+            orders.reverse().forEach(order => {
+                const orderElement = document.createElement('li');
+                orderElement.className = 'order-item';
+                const itemsText = order.items.map(item => `${item.name} (${item.quantity})`).join(', ');
+                orderElement.innerHTML = `
+                    <h4>${order.orderNumber}</h4>
+                    <p><strong>Товары:</strong> ${itemsText}</p>
+                    <p><strong>Адрес:</strong> ${order.customer.address}</p>
+                    <p><strong>Способ оплаты:</strong> ${order.customer.paymentMethod}</p>
+                    <p><strong>Дата:</strong> ${order.date}</p>
+                    <p class="order-total">Сумма: ${order.total} ₽</p>
+                `;
+                ordersList.appendChild(orderElement);
+            });
+        }
+
+        // Редактирование профиля
+        function editProfile() {
+            showNotification('Функция редактирования профиля будет доступна в следующем обновлении', 'info');
+        }
+
+        // Изменение пароля
+        function changePassword() {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const newPassword = prompt('Введите новый пароль (минимум 6 символов):');
+            if (!newPassword) return;
+
+            if (newPassword.length < 6) {
+                showNotification('Пароль должен быть минимум 6 символов!', 'error');
+                return;
+            }
+
+            user.updatePassword(newPassword).then(() => {
+                showNotification('Пароль успешно изменён!', 'success');
+            }).catch(error => {
+                showNotification('Ошибка при изменении пароля: ' + error.message, 'error');
+            });
+        }
+
+        // Сохранение предпочтений
+        function savePreferences() {
+            const notifications = document.getElementById('notifications').checked;
+            const newsletter = document.getElementById('newsletter').checked;
+
+            localStorage.setItem('userPreferences', JSON.stringify({
+                notifications: notifications,
+                newsletter: newsletter
+            }));
+
+            showNotification('Предпочтения сохранены!', 'success');
+        }
+
+        // Загрузка при открытии страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof firebase !== 'undefined') {
+                // Ждем инициализации Firebase
+                setTimeout(() => {
+                    loadUserProfile();
+                }, 500);
+            }
+
+            // Загрузка сохранённых предпочтений
+            const preferences = JSON.parse(localStorage.getItem('userPreferences')) || {
+                notifications: true,
+                newsletter: true
+            };
+            document.getElementById('notifications').checked = preferences.notifications;
+            document.getElementById('newsletter').checked = preferences.newsletter;
+        });
+    </script>
+</body>
+</html>

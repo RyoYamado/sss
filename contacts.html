@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Суши Бар</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1 class="logo">🍣 Суши Бар</h1>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="order.html">Заказ</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Главное содержимое -->
+    <main class="main-content">
+        <section class="contacts-section">
+            <div class="container">
+                <h1>Контакты</h1>
+
+                <div class="contacts-container">
+                    <!-- Информация о ресторане -->
+                    <div class="info-block">
+                        <h2>Суши Бар</h2>
+                        
+                        <div class="contact-item">
+                            <h3>📍 Адрес</h3>
+                            <p>Москва, ул. Сушкина, д. 42</p>
+                            <p>Метро: "Суши Станция"</p>
+                        </div>
+
+                        <div class="contact-item">
+                            <h3>📞 Телефон</h3>
+                            <p><a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+                            <p><a href="tel:+79991234568">+7 (999) 123-45-68</a></p>
+                        </div>
+
+                        <div class="contact-item">
+                            <h3>✉️ Email</h3>
+                            <p><a href="mailto:info@sushibar.ru">info@sushibar.ru</a></p>
+                            <p><a href="mailto:order@sushibar.ru">order@sushibar.ru</a></p>
+                        </div>
+
+                        <div class="contact-item">
+                            <h3>🕐 Режим работы</h3>
+                            <p>Пн-Чт: 11:00 - 23:00</p>
+                            <p>Пт-Сб: 11:00 - 00:00</p>
+                            <p>Вс: 12:00 - 23:00</p>
+                        </div>
+
+                        <div class="contact-item">
+                            <h3>📱 Социальные сети</h3>
+                            <div class="social-links">
+                                <a href="#" class="social-btn">VK</a>
+                                <a href="#" class="social-btn">Insta</a>
+                                <a href="#" class="social-btn">TG</a>
+                                <a href="#" class="social-btn">Yandex</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Форма обратной связи -->
+                    <div class="contact-form-block">
+                        <h2>Форма обратной связи</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactName">Ваше имя *</label>
+                                <input type="text" id="contactName" name="name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactPhone">Телефон *</label>
+                                <input type="tel" id="contactPhone" name="phone" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactEmail">Email *</label>
+                                <input type="email" id="contactEmail" name="email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactSubject">Тема *</label>
+                                <select id="contactSubject" name="subject" required>
+                                    <option value="">Выберите тему</option>
+                                    <option value="question">Вопрос</option>
+                                    <option value="complaint">Жалоба</option>
+                                    <option value="suggestion">Предложение</option>
+                                    <option value="cooperation">Сотрудничество</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactMessage">Сообщение *</label>
+                                <textarea id="contactMessage" name="message" rows="5" placeholder="Напишите ваше сообщение..." required></textarea>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="contactAgreement" name="agreement" required>
+                                <label for="contactAgreement">Я согласен с обработкой персональных данных</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Карта -->
+                <div class="map-section">
+                    <h2>Найти нас на карте</h2>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.878175234567!2d37.6172!3d55.7558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5b3d5d5d5d%3A0x0!2sМосква!5e0!3m2!1sru!2sru!4v1234567890" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="faq-section">
+                    <h2>Часто задаваемые вопросы</h2>
+                    <div class="faq-items">
+                        <div class="faq-item">
+                            <h3>❓ Как оформить заказ?</h3>
+                            <p>Выберите товары в меню, добавьте их в корзину и перейдите на страницу оформления заказа. Заполните данные доставки и подтвердите заказ.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>❓ Какое время доставки?</h3>
+                            <p>Среднее время доставки - 40-60 минут. При объёме заказа более 2000₽ - бесплатная доставка.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>❓ Можно ли изменить заказ после оформления?</h3>
+                            <p>Да, если вы позвоните в течение 5 минут после оформления. Звоните на номер +7 (999) 123-45-67.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>❓ Какие способы оплаты вы принимаете?</h3>
+                            <p>Мы принимаем наличные, оплату картой при получении, а также онлайн-платежи.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>❓ Есть ли скидки и акции?</h3>
+                            <p>Да! Подписывайтесь на наши социальные сети и новостную рассылку, чтобы не пропустить акции.</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3>❓ Можно ли заказать на завтра?</h3>
+                            <p>К сожалению, нет. Мы принимаем заказы только на сегодня с доставкой в течение 60 минут.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Суши Бар. Все права защищены.</p>
+            <p>Тел: +7 (999) 123-45-67 | Email: info@sushibar.ru</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+    
+    <!-- Auth модуль -->
+    <script src="js/auth.js"></script>
+</body>
+</html>
